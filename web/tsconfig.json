@@ -4,10 +4,16 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@root/*": [
-        "./src/app/root/*"
-      ]
-    },
+  "@core/*": [
+    "./src/app/core/*"
+  ],
+  "@feature/*": [
+    "./src/app/feature/*"
+  ],
+  "@root/*": [
+    "./src/app/root/*"
+  ]
+},
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
