@@ -1,0 +1,19 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    var(--color-background);
+
+  color:
+    var(--text-primary);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.5;
+}
