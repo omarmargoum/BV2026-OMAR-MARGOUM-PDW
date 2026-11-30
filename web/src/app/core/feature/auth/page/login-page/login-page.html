@@ -1,11 +1,30 @@
-﻿<main class="login-page">
-  <h1>Connexion</h1>
+﻿<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+>
+  <h1>
+    Connexion
+  </h1>
 
-  <p>
-    Connectez-vous pour accéder à votre session.
-  </p>
+  <app-form-field
+    label="Email"
+  >
+    <input
+      type="email"
+      formControlName="email"
+    />
+  </app-form-field>
 
-  <a [routerLink]="registerRoute">
-    Créer un compte
-  </a>
-</main>
+  <app-form-field
+    label="Mot de passe"
+  >
+    <input
+      type="password"
+      formControlName="password"
+    />
+  </app-form-field>
+
+  <app-button
+    label="Se connecter"
+  />
+</form>

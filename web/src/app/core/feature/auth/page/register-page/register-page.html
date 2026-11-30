@@ -1,11 +1,31 @@
-﻿<main class="register-page">
-  <h1>Inscription</h1>
+﻿<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+>
+  <h1>
+    Inscription
+  </h1>
 
-  <p>
-    Créez un compte pour accéder à l’application.
-  </p>
+  <app-form-field
+    label="Email"
+  >
+    <input
+      type="email"
+      formControlName="email"
+    />
+  </app-form-field>
 
-  <a [routerLink]="loginRoute">
-    J’ai déjà un compte
-  </a>
-</main>
+  <app-form-field
+    label="Mot de passe"
+  >
+    <input
+      type="password"
+      formControlName="password"
+    />
+  </app-form-field>
+
+  <app-button
+    label="Créer un compte"
+  />
+
+</form>
