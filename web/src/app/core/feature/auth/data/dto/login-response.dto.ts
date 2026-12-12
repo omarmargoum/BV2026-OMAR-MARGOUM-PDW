@@ -1,7 +1,9 @@
-import type {
-  AccountResponseDto,
-} from './account-response.dto';
-
-export type LoginResponseDto = {
-  account: AccountResponseDto;
-};
+export type LoginResponseDto =
+  | {
+      authenticated: true;
+      accountId: string;
+      email: string;
+    }
+  | {
+      authenticated: false;
+    };

@@ -1,4 +1,4 @@
-export type RegisterPayload = {
+export interface RegisterPayload {
   email: string;
   password: string;
-};
+}

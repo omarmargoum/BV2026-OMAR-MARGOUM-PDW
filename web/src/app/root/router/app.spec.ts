@@ -1,46 +1,20 @@
-﻿import {
-  TestBed,
-} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { App } from './app';
 
-import {
-  provideRouter,
-} from '@angular/router';
+describe('App', () => {
+  it('mounts the router, global loader and notifications', () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([])],
+    });
 
-import {
-  App,
-} from './app';
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
 
-describe(
-  'App',
-  (): void => {
-    beforeEach(
-      async (): Promise<void> => {
-        await TestBed
-          .configureTestingModule({
-            imports: [
-              App,
-            ],
+    const host = fixture.nativeElement as HTMLElement;
 
-            providers: [
-              provideRouter([]),
-            ],
-          })
-          .compileComponents();
-      },
-    );
-
-    it(
-      'doit créer le composant racine',
-      (): void => {
-        const fixture =
-          TestBed.createComponent(
-            App,
-          );
-
-        expect(
-          fixture.componentInstance,
-        ).toBeTruthy();
-      },
-    );
-  },
-);
+    expect(host.querySelector('router-outlet')).not.toBeNull();
+    expect(host.querySelector('app-global-loader')).not.toBeNull();
+    expect(host.querySelector('app-notification-outlet')).not.toBeNull();
+  });
+});

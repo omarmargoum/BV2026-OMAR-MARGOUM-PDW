@@ -3,17 +3,6 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "paths": {
-  "@core/*": [
-    "./src/app/core/*"
-  ],
-  "@feature/*": [
-    "./src/app/feature/*"
-  ],
-  "@root/*": [
-    "./src/app/root/*"
-  ]
-},
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -23,7 +12,37 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@root/*": [
+        "./src/app/root/*"
+      ],"@core/*": [
+    "./src/app/core/*"
+  ],"@core/data/*": [
+    "./src/app/core/data/*"
+  ],"@core/component/*": [
+    "./src/app/core/component/*"
+  ],"@core/util/*": [
+    "./src/app/core/util/*"
+  ],"@core/enum/*": [
+    "./src/app/core/enum/*"
+  ],"@core/model/*": [
+    "./src/app/core/model/*"
+  ],"@core/service/*": [
+    "./src/app/core/service/*"
+  ],"@core/guard/*": [
+    "./src/app/core/guard/*"
+  ],"@core/interceptor/*": [
+    "./src/app/core/interceptor/*"
+  ],"@core/pipe/*": [
+    "./src/app/core/pipe/*"
+  ],"@core/directive/*": [
+    "./src/app/core/directive/*"
+  ],
+  "@feature/*": [
+    "./src/app/feature/*"
+  ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

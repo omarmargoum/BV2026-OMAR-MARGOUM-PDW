@@ -4,11 +4,11 @@ import {
 
 import {
   appConfig,
-} from './app/root/app.config';
+} from '@root/app.config';
 
 import {
   App,
-} from './app/root/router';
+} from '@root/router';
 
 void bootstrapApplication(
   App,

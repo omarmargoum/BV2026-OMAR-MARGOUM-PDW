@@ -5,19 +5,19 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector:
-    'app-button',
-
-  templateUrl:
-    './button.html',
-
-  styleUrl:
-    './button.scss',
-
-  changeDetection:
-    ChangeDetectionStrategy.OnPush,
+  selector: 'app-button',
+  templateUrl: './button.html',
+  styleUrl: './button.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Button {
-  readonly label =
-    input.required<string>();
+  readonly type = input<'button' | 'submit'>('button');
+
+  readonly disabled = input(false);
+
+  readonly loading = input(false);
+
+  readonly fullWidth = input(false);
+
+  readonly variant = input<'primary' | 'secondary'>('primary');
 }

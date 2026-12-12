@@ -1,4 +1,8 @@
-export type AuthSessionDto = {
-  accountId: string;
-  status: string;
-};
+export type AuthSessionDto =
+  | {
+      authenticated: true;
+      accountId: string;
+    }
+  | {
+      authenticated: false;
+    };

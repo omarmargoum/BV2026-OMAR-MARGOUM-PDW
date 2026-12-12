@@ -1,6 +1,6 @@
-export * from './enum/index.js';
-export * from './constant/index.js';
-export * from './dto/index.js';
-export * from './model/index.js';
-export * from './payload/index.js';
 
+export * from './enum';
+export * from './model';
+export * from './constant';
+export * from './payload';
+export * from './dto';

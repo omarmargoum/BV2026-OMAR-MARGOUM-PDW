@@ -3,8 +3,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": [],
-    "ignoreDeprecations": "6.0"
+    "types": []
   },
   "include": [
     "src/**/*.ts"

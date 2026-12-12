@@ -1,6 +1,3 @@
-export type AccountResponseDto = {
+export interface AccountResponseDto {
   id: string;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-};
+}

@@ -1,11 +1,10 @@
-﻿export enum AppRoutes {
-  Root ='',
+export enum AppRoutes {
+  LOGIN =
+    '/auth/login',
 
-  Auth ='auth',
+  REGISTER =
+    '/auth/register',
 
-  Login ='auth/login',
-
-  Register ='auth/register',
-
-  Session ='session',
+  SESSION =
+    '/session',
 }

@@ -1,10 +1,5 @@
 export enum AuthStatus {
-  Initializing =
-    'initializing',
-
-  Guest =
-    'guest',
-
-  Authenticated =
-    'authenticated',
+  Unknown = 'unknown',
+  Authenticated = 'authenticated',
+  Unauthenticated = 'unauthenticated',
 }

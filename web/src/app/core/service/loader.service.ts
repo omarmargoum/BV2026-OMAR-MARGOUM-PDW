@@ -1,47 +1,36 @@
-import {
-  computed,
-  Injectable,
-  signal,
-} from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
+import { LoaderStatus } from '@core/data';
 
-import {
-  LoaderStatus,
-} from '@core/data';
+const LOADER_MESSAGES: Readonly<Record<LoaderStatus, string>> = {
+  [LoaderStatus.Idle]: '',
+  [LoaderStatus.Initializing]: 'Initialisation de HOOS...',
+  [LoaderStatus.CheckingSession]: 'Vérification de votre session...',
+  [LoaderStatus.PreparingWorkspace]: 'Préparation de votre espace...',
+  [LoaderStatus.Ready]: '',
+};
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class LoaderService {
-  private readonly statusSignal =
-    signal<LoaderStatus>(
-      LoaderStatus.Idle,
-    );
+  private readonly statusState = signal(LoaderStatus.Idle);
 
-  readonly status =
-    computed(
-      () =>
-        this.statusSignal(),
-    );
+  readonly status = this.statusState.asReadonly();
 
-  readonly isLoading =
-    computed(
-      () =>
-        this.statusSignal() !==
-        LoaderStatus.Ready,
-    );
+  readonly isLoading = computed(() => {
+    const status = this.statusState();
+    return status !== LoaderStatus.Idle && status !== LoaderStatus.Ready;
+  });
 
-  setStatus(
-    status:
-      LoaderStatus,
-  ): void {
-    this.statusSignal.set(
-      status,
-    );
+  readonly message = computed(() => LOADER_MESSAGES[this.statusState()]);
+
+  start(status: LoaderStatus = LoaderStatus.Initializing): void {
+    this.statusState.set(status);
   }
 
-  reset(): void {
-    this.statusSignal.set(
-      LoaderStatus.Idle,
-    );
+  setStatus(status: LoaderStatus): void {
+    this.statusState.set(status);
+  }
+
+  stop(): void {
+    this.statusState.set(LoaderStatus.Ready);
   }
 }

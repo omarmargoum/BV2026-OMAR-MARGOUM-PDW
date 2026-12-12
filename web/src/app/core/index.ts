@@ -1,9 +1,3 @@
-export * from './component';
+export * from './api';
 export * from './data';
-export * from './feature';
 export * from './service';
-
-
-
-
-

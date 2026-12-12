@@ -1,52 +1,37 @@
-﻿import type {
+import type {
   Routes,
 } from '@angular/router';
 
 import {
-  AppRoutes,
+  AppNode,
 } from '@core/data';
 
-export const routes:
-  Routes = [
+export const routes: Routes = [
   {
-    path:
-      AppRoutes.Auth,
+    path: AppNode.AUTH,
 
-    loadChildren:
-      (): Promise<
-        Routes
-      > =>
-        import(
-          '@core/feature/auth/auth.routes'
-        ).then(
-          (
-            module,
-          ): Routes =>
-            module.authRoutes,
-        ),
+    loadChildren: () =>
+      import(
+        '@core/feature/auth'
+      ).then(
+        (module) => module.authRoutes,
+      ),
   },
 
   {
-    path:
-      AppRoutes.Session,
+    path: AppNode.SESSION,
 
-    loadComponent:
-      () =>
-        import(
-          './page/session-page/session-page'
-        ).then(
-          (
-            module,
-          ) =>
-            module.SessionPage,
-        ),
+    loadComponent: () =>
+      import(
+        './page/session-page/session-page'
+      ).then(
+        (module) => module.SessionPage,
+      ),
   },
 
   {
-    path:
-      '**',
+    path: '**',
 
-    redirectTo:
-      AppRoutes.Auth,
+    redirectTo: AppNode.AUTH,
   },
 ];

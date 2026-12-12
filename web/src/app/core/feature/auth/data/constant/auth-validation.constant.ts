@@ -1,10 +1,7 @@
-export const AUTH_VALIDATION = {
-  email: {
-    maxLength: 320,
-  },
+export const AUTH_EMAIL_MAX_LENGTH = 320;
 
-  password: {
-    minLength: 12,
-    maxLength: 128,
-  },
-} as const;
+export const LOGIN_PASSWORD_MAX_LENGTH = 1024;
+
+export const REGISTER_PASSWORD_MIN_LENGTH = 15;
+
+export const REGISTER_PASSWORD_MAX_LENGTH = 128;

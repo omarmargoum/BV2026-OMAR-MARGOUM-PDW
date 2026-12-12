@@ -1,7 +1,7 @@
-<div class="form-field">
-  <label>
-    {{ label() }}
-  </label>
+<label [for]="fieldId()">{{ label() }}</label>
 
-  <ng-content />
-</div>
+<ng-content />
+
+@if (error()) {
+  <span class="error" [id]="fieldId() + '-error'">{{ error() }}</span>
+}

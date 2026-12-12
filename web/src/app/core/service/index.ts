@@ -1,1 +1,2 @@
-export * from './loader.service.js';
+export * from './loader.service';
+

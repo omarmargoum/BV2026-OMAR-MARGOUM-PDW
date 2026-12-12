@@ -1,1 +1,1 @@
-export * from './auth-validation.constant';
+  export * from './auth-validation.constant';

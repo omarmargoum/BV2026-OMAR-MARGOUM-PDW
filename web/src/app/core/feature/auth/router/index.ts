@@ -1,1 +1,1 @@
-export * from './auth-layout/index.js';
+export * from './auth-layout';
