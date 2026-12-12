@@ -41,7 +41,9 @@
   ],
   "@feature/*": [
     "./src/app/feature/*"
-  ]
+  ],"@env": [
+  "./src/environments/environment"
+]
     }
   },
   "angularCompilerOptions": {
